@@ -42,42 +42,10 @@ const data: GalleryData = {
 
 import { useEffect, useRef, useState } from "react";
 
-export function Gallery({
-  data,
-  interval = 1800,
-}: {
-  data: GalleryData;
-  interval?: number;
-}) {
+export function Gallery({ data }: { data: GalleryData }) {
   const { heading, description, items = [] } = data;
-  const [index, setIndex] = useState(0);
-  const [animate, setAnimate] = useState(true);
   const [expandedImage, setExpandedImage] = useState<GalleryItem | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  // Copy of the first slide at the end, for a seamless loop
-  const slides = items.length > 1 ? [...items, items[0]] : items;
-  const mobileIndex = items.length > 0 ? index % items.length : 0;
-  const mobileItem = items[mobileIndex];
-
-  useEffect(() => {
-    if (items.length < 2) return;
-
-    // On the copy: after the slide finishes, jump back to the real first one
-    if (index === items.length) {
-      const reset = setTimeout(() => {
-        setAnimate(false);
-        setIndex(0);
-      }, 750);
-      return () => clearTimeout(reset);
-    }
-
-    const next = setTimeout(() => {
-      setAnimate(true);
-      setIndex(index + 1);
-    }, interval);
-    return () => clearTimeout(next);
-  }, [index, items.length, interval]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -102,76 +70,34 @@ export function Gallery({
           </p>
         </header>
 
-        <div className="mx-auto max-w-lg rounded-2xl bg-[#17151a] p-2 md:hidden">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-[#0d0b10]">
-            {mobileItem && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <article
+              key={item.image}
+              className="overflow-hidden rounded-2xl border border-line bg-bg"
+            >
               <button
                 type="button"
-                key={mobileIndex}
-                onClick={() => setExpandedImage(mobileItem)}
-                aria-label={`Expand ${mobileItem.title} image`}
-                className="absolute inset-0 h-full w-full cursor-zoom-in"
-              >
-                <img
-                  src={mobileItem.image}
-                  alt={mobileItem.title}
-                  className="h-full w-full animate-[event-image-reveal_700ms_ease-out_both] object-cover motion-reduce:animate-none"
-                />
-              </button>
-            )}
-          </div>
-          {mobileItem && (
-            <div className="flex min-h-36 items-start justify-between gap-4 px-4 py-4">
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight text-fg">
-                  {mobileItem.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-fg/70">
-                  {mobileItem.description}
-                </p>
-              </div>
-              <span className="shrink-0 pt-1 text-xs text-muted">
-                Tap to expand ↗
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="hidden aspect-video w-full overflow-hidden rounded-xl bg-bg md:block">
-          <div
-            className={`flex h-full ${animate ? "transition-transform duration-700 ease-in-out" : ""}`}
-            style={{ transform: `translateX(-${index * 100}%)` }}
-          >
-            {slides.map((item, i) => (
-              <button
-                type="button"
-                key={i}
                 onClick={() => setExpandedImage(item)}
                 aria-label={`Expand ${item.title} image`}
-                className="relative h-full w-full shrink-0 cursor-zoom-in text-left"
+                className="block aspect-[16/9] w-full cursor-zoom-in overflow-hidden"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
-
-                <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-baseline gap-5 px-6 pb-10 text-fg md:px-24">
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-tight md:text-4xl">
-                      {item.title}
-                    </h3>
-                    {item.description && (
-                      <p className="mt-2 max-w-md text-sm text-fg/70">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
               </button>
-            ))}
-          </div>
+              <div className="p-5">
+                <h3 className="text-xl font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
       <dialog
