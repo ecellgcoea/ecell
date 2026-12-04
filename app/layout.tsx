@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
+import { cn } from "@/lib/utils";
+import Navbar from "@/components/ui/Navbar";
+
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -33,8 +36,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${satoshi.variable}`}> 
-      <body>{children}</body>
+    <html lang="en" className={cn(inter.variable, satoshi.variable)}> 
+      <body>
+        {/* <Navbar/>  */}
+        {children}
+        </body>
     </html>
   );
 }
