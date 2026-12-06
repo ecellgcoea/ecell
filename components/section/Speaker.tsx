@@ -14,7 +14,7 @@ const speakers: Speaker[] = [
   {
     image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rmmetkar.webp",
     label: "Prof. R. M. Metkar",
-    label2: "Dean, GCoE Amravati",
+    label2: "Dean Research & Innovation, GCoE Amravati",
   },
   {
     image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rbsharma.webp",
