@@ -30,8 +30,7 @@ const teamMembers: TeamMember[] = [
     role: "Coordinator | E-Sammelan",
   },
   {
-    image:
-      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/IMG_8624%20-%20Akshaywardhan%20Wankhade.jpeg",
+    image:"https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/IMG_8624%20-%20Akshaywardhan%20Wankhade.jpeg",
     name: "Akshaywardhan Wankhade",
     role: "NEC Lead",
   },
@@ -39,7 +38,7 @@ const teamMembers: TeamMember[] = [
 
 export default function Team() {
   return (
-    <section className="bg-bg px-3 py-10 text-fg sm:px-6">
+    <section id="team" className="bg-bg px-3 py-10 text-fg sm:px-6">
       <div className="mx-auto max-w-259">
         <header className="mb-8 flex flex-col items-start gap-5 md:mb-12 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">
