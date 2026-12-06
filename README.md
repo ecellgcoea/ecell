@@ -1,34 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Cell GCOEA Website
 
-## Getting Started
+The official website of the Entrepreneurship Cell at Government College of Engineering, Amravati (E-Cell GCOEA).
 
-First, run the development server:
+**Website:** [ecellgcoea.com](https://ecellgcoea.com)
+
+## About
+
+The website introduces E-Cell GCOEA, its initiatives, and the opportunities it creates for aspiring entrepreneurs and innovators.
+
+## Access and Contributions
+
+This project is maintained by the E-Cell GCOEA technical team. Contributions are accepted **only from current E-Cell GCOEA technical members**.
+
+Cloning or using this repository is **not permitted without authorization**. Authorized technical members may clone it for development. Do not share or redistribute the source code.
+
+## Development Setup
+
+You will need:
+
+- Node.js (LTS recommended)
+- npm
+- Git and authorized access to this repository
+
+### Clone the repository
+
+Only authorized E-Cell GCOEA technical members should run these commands:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/ecellgcoea/ecell.git
+cd ecell
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Install dependencies and start the development server
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+### Other useful commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint    # Check code with ESLint
+npm run build   # Create a production build
+npm run start   # Run the production build locally
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contribution Guidelines
 
-## Deploy on Vercel
+Before making changes, coordinate with the E-Cell GCOEA technical team. Keep changes focused, follow the existing project conventions, and test your work before submitting it for review. Contributions from people outside the technical team are not accepted.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js](https://nextjs.org/)
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
