@@ -33,104 +33,83 @@ const socials = [
   },
 ];
 
-const cardClassName =
-  "flex min-h-52 flex-col items-start rounded-2xl border border-line  bg-neutral-900 p-5 sm:p-6";
-const iconClassName = "mb-5 text-muted";
-const cardHeadingClassName = "text-2xl font-medium tracking-tight ";
-const linkClassName =
-  "text-fg underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
-
 export default function Contact() {
   return (
-    <section id="contact" className="bg-bg px-3 py-10 text-fg sm:px-6">
-      <div className="mx-auto max-w-259">
-        <header className="mb-8 flex flex-col items-start gap-5 md:mb-12">
-          <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">
-            Contact Us
-          </h2>
-          <p className="max-w-xl text-md leading-relaxed text-muted">
-            Have a question or want to connect? Reach out through any of our
-            channels below.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <article className={cardClassName}>
-            <UsersThreeIcon className={iconClassName} size={24} />
-            <h3 className={cardHeadingClassName}>Socials</h3>
-            <p className="mt-1 leading-relaxed text-muted">
-              Follow E-Cell GCOEA for updates, events, and stories.
-            </p>
-            <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-3 pt-5">
-              {socials.map(({ name, href, icon: Icon }) => (
-                <li key={name}>
+    <div className="min-h-screen bg-bg ">
+      <div className="max-w-259 mx-auto py-[48px] flex flex-row ">
+        <div className="flex-1">
+          <h1 className="font-medium leading-[48px] text-fg text-[48px]"> Let’s Build Something Extraordinary Together</h1>
+          <p className="mt-[20px] text-muted">Have a startup idea, want to collaborate as a sponsor, or looking to join our next flagship event? Reach out to our team and let’s turn bold ideas into real-world ventures.</p>
+          <div>
+            <button className="mt-[36px] py-0 px-[24px]
+       rounded-[12px] bg-primary h-[40px] sm:h-[48px]
+       text-[15px] font-medium tracking-[-0.01em] text-fg no-underline
+       shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]">Send a email</button>
+          </div>
+        </div>
+        <div className="flex-1">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
+              <div className="flex items-center gap-3">
+                <UsersThreeIcon size={22} />
+                <h2 className="font-medium text-fg">Connect with us</h2>
+              </div>
+              <div className="mt-4 flex gap-4">
+                {socials.map(({ name, href, icon: Icon }) => (
                   <a
+                    key={name}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`E-Cell GCOEA on ${name}`}
-                    className={`${linkClassName} inline-flex items-center gap-1.5 text-sm`}
+                    aria-label={name}
+                    className="text-muted transition-colors hover:text-fg"
                   >
-                    <Icon size={20} aria-hidden="true" />
-                    {name}
+                    <Icon size={22} />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </article>
+                ))}
+              </div>
+            </div>
 
-          <article className={cardClassName}>
-            <MapPinIcon className={iconClassName} size={24} />
-            <h3 className={cardHeadingClassName}>Find Us</h3>
-            <p className="mt-1 leading-relaxed text-muted">
-              Government College of Engineering, Amravati, Maharashtra.
-            </p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Government+College+of+Engineering+Amravati"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClassName} mt-auto pt-5`}
-            >
-              Open in Maps
-            </a>
-          </article>
-
-          <article className={cardClassName}>
-            <EnvelopeSimpleIcon className={iconClassName} size={24} />
-            <h3 className={cardHeadingClassName}>Email</h3>
-            <p className="mt-1 leading-relaxed text-muted">
-              Send us your questions and ideas. We’d love to hear from you.
-            </p>
-            <a
-              href="mailto:ecell@gcoea.ac.in"
-              className={`${linkClassName} mt-auto break-all pt-5`}
-            >
-              ecell@gcoea.ac.in
-            </a>
-          </article>
-
-          <article className={cardClassName}>
-            <UsersThreeIcon className={iconClassName} size={24} />
-            <h3 className={cardHeadingClassName}>Team & College</h3>
-            <p className="mt-1 leading-relaxed text-muted">
-              Meet the people behind E-Cell and learn more about GCOEA.
-            </p>
-            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
-              <a href="#team" className={linkClassName}>
-                Meet the team
-              </a>
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
+              <div className="flex items-center gap-3">
+                <EnvelopeSimpleIcon size={22} />
+                <h2 className="font-medium text-fg">Email us</h2>
+              </div>
               <a
-                href="https://gcoea.ac.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClassName}
+                href="mailto:ecellgcoea@gmail.com"
+                className="mt-4 inline-block text-muted transition-colors hover:text-fg"
               >
-                Visit college website
+                ecellgcoea@gmail.com
               </a>
             </div>
-          </article>
+
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
+              <div className="flex items-center gap-3">
+                <MapPinIcon size={22} />
+                <h2 className="font-medium text-fg">Find us</h2>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Government+College+of+Engineering+Amravati"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-muted transition-colors hover:text-fg"
+              >
+                Government College of Engineering, Amravati · View on Maps
+              </a>
+            </div>
+
+            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
+              <div className="flex items-center gap-3">
+                <UsersThreeIcon size={22} />
+                <h2 className="font-medium text-fg">Get involved</h2>
+              </div>
+              <p className="mt-4 text-muted">
+                Have an idea or want to collaborate? Reach out and build with us.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
