@@ -59,7 +59,7 @@ export function Gallery({ data }: { data: GalleryData }) {
   }, [expandedImage]);
 
   return (
-    <section className="bg-bg px-3 py-10 text-fg sm:px-6">
+    <section id="events" className="bg-bg px-3 py-10 text-fg sm:px-6">
       <div className="mx-auto max-w-259">
         <header className="mb-8 flex flex-col items-start gap-5 md:mb-12">
           <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">

@@ -36,7 +36,10 @@ const socials = [
 
 export default function Contact() {
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-bg px-3 py-12 text-fg sm:px-6 sm:py-16">
+    <div
+      id="contact"
+      className="flex min-h-screen flex-col justify-center bg-bg px-3 py-12 text-fg sm:px-6 sm:py-16"
+    >
       <div className="mx-auto w-full max-w-259">
         <header className="mb-10 max-w-3xl md:mb-12">
           <h1 className="text-3xl leading-[1.1] font-medium tracking-tight sm:text-4xl lg:text-5xl">
@@ -85,7 +88,7 @@ export default function Contact() {
               <EnvelopeSimpleIcon size={24} className="text-fg sm:size-7" />
               <h2 className="mt-4 text-xl font-medium text-fg">
                 <a
-                  href="mailto:ecellgcoea@gmail.com"
+                  href="mailto:ecell@gcoea.ac.in"
                   className="inline-flex items-center gap-2 hover:text-primary"
                 >
                   Email us <ArrowRightIcon size={18} aria-hidden="true" />
@@ -95,10 +98,10 @@ export default function Contact() {
                 Have an idea or question? Send our team a message.
               </p>
               <a
-                href="mailto:ecellgcoea@gmail.com"
+                href="mailto:ecell@gcoea.ac.in"
                 className="mt-4 break-words text-muted transition-colors hover:text-fg"
               >
-                ecellgcoea@gmail.com
+                ecell@gcoea.ac.in
               </a>
           </article>
 

@@ -6,9 +6,10 @@ import Speaker from "@/components/section/Speaker";
 import Team from "@/components/section/Team"
 import Contact from "@/components/section/Contact";
 import Faq from "@/components/section/Faq";
+import Footer from "@/components/section/Footer";
 export default function Home() {
   return (
-    <div>
+    <div id="top">
       <Hero />
       <About />
       <Events />
@@ -17,6 +18,7 @@ export default function Home() {
       <Team />
       <Contact />
       <Faq />
+      <Footer />
     </div>
   );
 }
