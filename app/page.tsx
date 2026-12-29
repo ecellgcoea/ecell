@@ -5,6 +5,7 @@ import Blogs from "@/components/section/Blogs";
 import Speaker from "@/components/section/Speaker";
 import Team from "@/components/section/Team"
 import Contact from "@/components/section/Contact";
+import Faq from "@/components/section/Faq";
 export default function Home() {
   return (
     <div>
@@ -15,6 +16,7 @@ export default function Home() {
       <Speaker />
       <Team />
       <Contact />
+      <Faq />
     </div>
   );
 }

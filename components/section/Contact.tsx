@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowRightIcon,
   EnvelopeSimpleIcon,
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -35,25 +36,35 @@ const socials = [
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-bg ">
-      <div className="max-w-259 mx-auto py-[48px] flex flex-row ">
-        <div className="flex-1">
-          <h1 className="font-medium leading-[48px] text-fg text-[48px]"> Let’s Build Something Extraordinary Together</h1>
-          <p className="mt-[20px] text-muted">Have a startup idea, want to collaborate as a sponsor, or looking to join our next flagship event? Reach out to our team and let’s turn bold ideas into real-world ventures.</p>
-          <div>
-            <button className="mt-[36px] py-0 px-[24px]
-       rounded-[12px] bg-primary h-[40px] sm:h-[48px]
-       text-[15px] font-medium tracking-[-0.01em] text-fg no-underline
-       shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]">Send a email</button>
-          </div>
-        </div>
-        <div className="flex-1">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
-              <div className="flex items-center gap-3">
-                <UsersThreeIcon size={22} />
-                <h2 className="font-medium text-fg">Connect with us</h2>
-              </div>
+    <div className="flex min-h-screen flex-col justify-center bg-bg px-3 py-12 text-fg sm:px-6 sm:py-16">
+      <div className="mx-auto w-full max-w-259">
+        <header className="mb-10 max-w-3xl md:mb-12">
+          <h1 className="text-3xl leading-[1.1] font-medium tracking-tight sm:text-4xl lg:text-5xl">
+              Let’s Build Something Extraordinary Together
+          </h1>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+              Have a startup idea, want to collaborate as a sponsor, or looking
+              to join our next flagship event? Reach out to our team and let’s
+              turn bold ideas into real-world ventures.
+          </p>
+        </header>
+
+        <div className="grid items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <UsersThreeIcon size={24} className="text-fg sm:size-7" />
+              <h2 className="mt-4 text-xl font-medium text-fg">
+                <a
+                  href={socials[0].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-primary"
+                >
+                  Connect with us <ArrowRightIcon size={18} aria-hidden="true" />
+                </a>
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                Follow E-Cell GCOEA and keep up with our community and events.
+              </p>
               <div className="mt-4 flex gap-4">
                 {socials.map(({ name, href, icon: Icon }) => (
                   <a
@@ -68,46 +79,53 @@ export default function Contact() {
                   </a>
                 ))}
               </div>
-            </div>
+          </article>
 
-            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
-              <div className="flex items-center gap-3">
-                <EnvelopeSimpleIcon size={22} />
-                <h2 className="font-medium text-fg">Email us</h2>
-              </div>
+          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <EnvelopeSimpleIcon size={24} className="text-fg sm:size-7" />
+              <h2 className="mt-4 text-xl font-medium text-fg">
+                <a
+                  href="mailto:ecellgcoea@gmail.com"
+                  className="inline-flex items-center gap-2 hover:text-primary"
+                >
+                  Email us <ArrowRightIcon size={18} aria-hidden="true" />
+                </a>
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                Have an idea or question? Send our team a message.
+              </p>
               <a
                 href="mailto:ecellgcoea@gmail.com"
-                className="mt-4 inline-block text-muted transition-colors hover:text-fg"
+                className="mt-4 break-words text-muted transition-colors hover:text-fg"
               >
                 ecellgcoea@gmail.com
               </a>
-            </div>
+          </article>
 
-            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
-              <div className="flex items-center gap-3">
-                <MapPinIcon size={22} />
-                <h2 className="font-medium text-fg">Find us</h2>
-              </div>
+          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <MapPinIcon size={24} className="text-fg sm:size-7" />
+              <h2 className="mt-4 text-xl font-medium text-fg">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Government+College+of+Engineering+Amravati"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-primary"
+                >
+                  Find us <ArrowRightIcon size={18} aria-hidden="true" />
+                </a>
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted">
+                Visit Government College of Engineering, Amravati.
+              </p>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Government+College+of+Engineering+Amravati"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-block text-muted transition-colors hover:text-fg"
+                className="mt-4 text-muted transition-colors hover:text-fg"
               >
-                Government College of Engineering, Amravati · View on Maps
+                View on Maps
               </a>
-            </div>
-
-            <div className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-6">
-              <div className="flex items-center gap-3">
-                <UsersThreeIcon size={22} />
-                <h2 className="font-medium text-fg">Get involved</h2>
-              </div>
-              <p className="mt-4 text-muted">
-                Have an idea or want to collaborate? Reach out and build with us.
-              </p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </div>
