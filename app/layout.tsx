@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn(inter.variable, satoshi.variable)}> 
-      <body>
+      <body suppressHydrationWarning>
         {/* <Navbar/>  */}
         {children}
         </body>
