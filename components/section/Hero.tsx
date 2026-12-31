@@ -10,6 +10,7 @@ import {
   LinkedinLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
+import Reveal from "@/components/ui/Reveal";
 
 const LinkedinLink = "https://in.linkedin.com/company/e-cell-gcoea";
 
@@ -131,25 +132,34 @@ export default function Hero() {
         />
       </div>
       <div className="absolute top-[12px] z-20 w-full">
-        <Navbar />
+        <Reveal delay={0.1}>
+          <Navbar />
+        </Reveal>
       </div>
       <div className="pt-4 relative z-10">
         <div className="font-display text-fg pt-18 flex flex-col justify-center items-center  px-[12px]">
-          <AnnouncementBadge />
-          <div className="text-center mt-2 sm:mt-3 text-[36px] sm:text-[56px] lg:text-[72px] font-medium tracking-[-0.035em] text-text-primary leading-[1.02]">
-            <h1>
-              The Entrepreneurship Cell <br />{" "}
-              <span className="text-primary">GCOEA</span>
-            </h1>
-          </div>
-          <div>
-            <p className="text-center mt-2 sm:mt-3 text-[14px] sm:text-[16px] text-fg max-w-md leading-relaxed">
-              A vibrant student-driven space where ideas spark and ambition
-              takes flight through engaging events, hands-on activities, and
-              collaborative experiences.
-            </p>
-          </div>
-          <div className="mt-6 flex items-center justify-center gap-3">
+          <Reveal delay={0.2}>
+            <AnnouncementBadge />
+          </Reveal>
+          <Reveal delay={0.3}>
+            <div className="text-center mt-2 sm:mt-3 text-[36px] sm:text-[56px] lg:text-[72px] font-medium tracking-[-0.035em] text-text-primary leading-[1.02]">
+              <h1>
+                The Entrepreneurship Cell <br />{" "}
+                <span className="text-primary">GCOEA</span>
+              </h1>
+            </div>
+          </Reveal>
+          <Reveal delay={0.42}>
+            <div>
+              <p className="text-center mt-2 sm:mt-3 text-[14px] sm:text-[16px] text-fg max-w-md leading-relaxed">
+                A vibrant student-driven space where ideas spark and ambition
+                takes flight through engaging events, hands-on activities, and
+                collaborative experiences.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.52}>
+            <div className="mt-6 flex items-center justify-center gap-3">
             <Link
               href="/team"
               className="gap-2 py-0 px-[24px]
@@ -170,10 +180,12 @@ export default function Hero() {
             >
               Get in touch
             </Link>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
 
+      <Reveal delay={0.58}>
       <div className="mt-12 font-display">
         <ul className="flex flex-wrap flex-row justify-center items-center gap-4 sm:gap-8 text-[20px]">
           <li className="text-white">
@@ -226,7 +238,10 @@ export default function Hero() {
           </li>
         </ul>
       </div>
-      <ImageCard />
+      </Reveal>
+      <Reveal delay={0.3} animateOnLoad>
+        <ImageCard />
+      </Reveal>
     </div>
   );
 }

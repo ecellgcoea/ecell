@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import blogPosts from "@/app/blogs/blogs.json";
+import Reveal from "@/components/ui/Reveal";
 
 const posts = blogPosts.slice(0, 5);
 
@@ -63,22 +64,26 @@ export default function Blogs() {
       aria-labelledby="blogs-heading"
     >
       <div className="mx-auto max-w-259">
-        <header className="mb-8 md:mb-12">
-          <h2
-            id="blogs-heading"
-            className="text-3xl leading-[1.1] tracking-tight md:text-4xl"
-          >
-            Ideas, insights &amp; inspiration
-          </h2>
-          <p className="mt-3 max-w-xl text-md leading-relaxed text-muted">
-            Explore stories on entrepreneurship, consumer behavior, and the
-            ideas shaping tomorrow&apos;s ventures.
-          </p>
-        </header>
+        <Reveal>
+          <header className="mb-8 md:mb-12">
+            <h2
+              id="blogs-heading"
+              className="text-3xl leading-[1.1] tracking-tight md:text-4xl"
+            >
+              Ideas, insights &amp; inspiration
+            </h2>
+            <p className="mt-3 max-w-xl text-md leading-relaxed text-muted">
+              Explore stories on entrepreneurship, consumer behavior, and the
+              ideas shaping tomorrow&apos;s ventures.
+            </p>
+          </header>
+        </Reveal>
 
         <div className="border-t border-line">
-          {posts.map((post) => (
-            <BlogPost key={post.id} post={post} />
+          {posts.map((post, index) => (
+            <Reveal key={post.id} delay={0.06 * index}>
+              <BlogPost post={post} />
+            </Reveal>
           ))}
         </div>
       </div>

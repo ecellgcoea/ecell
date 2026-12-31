@@ -1,4 +1,6 @@
 "use client";
+
+import Reveal from "@/components/ui/Reveal";
 type GalleryItem = {
   image: string;
   title: string;
@@ -61,42 +63,43 @@ export function Gallery({ data }: { data: GalleryData }) {
   return (
     <section id="events" className="bg-bg px-3 py-10 text-fg sm:px-6">
       <div className="mx-auto max-w-259">
-        <header className="mb-8 flex flex-col items-start gap-5 md:mb-12">
-          <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">
-            {heading}
-          </h2>
-          <p className="max-w-xl text-md leading-relaxed text-muted">
-            {description}
-          </p>
-        </header>
+        <Reveal>
+          <header className="mb-8 flex flex-col items-start gap-5 md:mb-12">
+            <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">
+              {heading}
+            </h2>
+            <p className="max-w-xl text-md leading-relaxed text-muted">
+              {description}
+            </p>
+          </header>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <article
-              key={item.image}
-              className="overflow-hidden rounded-2xl border border-line bg-bg"
-            >
-              <button
-                type="button"
-                onClick={() => setExpandedImage(item)}
-                aria-label={`Expand ${item.title} image`}
-                className="block aspect-[16/9] w-full cursor-zoom-in overflow-hidden"
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover"
-                />
-              </button>
-              <div className="p-5">
-                <h3 className="text-xl font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-2 leading-relaxed text-muted">
-                  {item.description}
-                </p>
-              </div>
-            </article>
+          {items.map((item, index) => (
+            <Reveal key={item.image} delay={0.08 * index}>
+              <article className="overflow-hidden rounded-2xl border border-line bg-bg">
+                <button
+                  type="button"
+                  onClick={() => setExpandedImage(item)}
+                  aria-label={`Expand ${item.title} image`}
+                  className="block aspect-[16/9] w-full cursor-zoom-in overflow-hidden"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+                <div className="p-5">
+                  <h3 className="text-xl font-semibold tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

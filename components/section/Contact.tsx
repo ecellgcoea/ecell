@@ -10,6 +10,7 @@ import {
   UsersThreeIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
+import Reveal from "@/components/ui/Reveal";
 
 const socials = [
   {
@@ -41,19 +42,22 @@ export default function Contact() {
       className="flex min-h-screen flex-col justify-center bg-bg px-3 py-12 text-fg sm:px-6 sm:py-16"
     >
       <div className="mx-auto w-full max-w-259">
-        <header className="mb-10 max-w-3xl md:mb-12">
-          <h1 className="text-3xl leading-[1.1] font-medium tracking-tight sm:text-4xl lg:text-5xl">
+        <Reveal>
+          <header className="mb-10 max-w-3xl md:mb-12">
+            <h1 className="text-3xl leading-[1.1] font-medium tracking-tight sm:text-4xl lg:text-5xl">
               Let’s Build Something Extraordinary Together
-          </h1>
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            </h1>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted">
               Have a startup idea, want to collaborate as a sponsor, or looking
               to join our next flagship event? Reach out to our team and let’s
               turn bold ideas into real-world ventures.
-          </p>
-        </header>
+            </p>
+          </header>
+        </Reveal>
 
         <div className="grid items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3">
-          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <Reveal>
+            <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
               <UsersThreeIcon size={24} className="text-fg sm:size-7" />
               <h2 className="mt-4 text-xl font-medium text-fg">
                 <a
@@ -82,9 +86,11 @@ export default function Contact() {
                   </a>
                 ))}
               </div>
-          </article>
+            </article>
+          </Reveal>
 
-          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <Reveal delay={0.08}>
+            <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
               <EnvelopeSimpleIcon size={24} className="text-fg sm:size-7" />
               <h2 className="mt-4 text-xl font-medium text-fg">
                 <a
@@ -103,9 +109,11 @@ export default function Contact() {
               >
                 ecell@gcoea.ac.in
               </a>
-          </article>
+            </article>
+          </Reveal>
 
-          <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <Reveal delay={0.16}>
+            <article className="flex h-full min-h-[280px] flex-col rounded-3xl border border-line bg-surface p-6 sm:p-8">
               <MapPinIcon size={24} className="text-fg sm:size-7" />
               <h2 className="mt-4 text-xl font-medium text-fg">
                 <a
@@ -128,7 +136,8 @@ export default function Contact() {
               >
                 View on Maps
               </a>
-          </article>
+            </article>
+          </Reveal>
         </div>
       </div>
     </div>
