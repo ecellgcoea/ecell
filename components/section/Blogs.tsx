@@ -1,96 +1,53 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import blogPosts from "@/app/blogs/blogs.json";
 
-const posts = [
-  {
-    date: "Oct 30, 2026",
-    dateTime: "2026-10-30",
-    title: "What a good design critique sounds like",
-    category: "Design",
-    excerpt:
-      "A thoughtful critique focuses on the problem, makes room for different perspectives, and gives a team a clearer next step.",
-  },
-  {
-    date: "Oct 23, 2026",
-    dateTime: "2026-10-23",
-    title: "Writing decisions down before they disappear",
-    category: "Process",
-    excerpt:
-      "A lightweight decision log helps teams preserve context, revisit assumptions, and keep moving without repeating old conversations.",
-  },
-  {
-    date: "Oct 16, 2026",
-    dateTime: "2026-10-16",
-    title: "Small teams, fewer tools",
-    category: "Operations",
-    excerpt:
-      "Early teams can spend less time managing tools by choosing a few simple systems that support the way they already work.",
-  },
-  {
-    date: "Oct 9, 2026",
-    dateTime: "2026-10-09",
-    title: "The week after launch",
-    category: "Product",
-    excerpt:
-      "Launch is a beginning: listen closely, learn from what people do, and use those observations to decide what to improve next.",
-  },
-  {
-    date: "Oct 2, 2026",
-    dateTime: "2026-10-02",
-    title: "Onboarding is a conversation, not a checklist",
-    category: "Culture",
-    excerpt:
-      "The best onboarding makes space for questions and relationships, helping new teammates understand the people behind the process.",
-  },
-];
+const posts = blogPosts.slice(0, 5);
 
-function BlogPost({ post }: { post: (typeof posts)[number] }) {
+function BlogPost({ post }: { post: (typeof blogPosts)[number] }) {
   const [isOpen, setIsOpen] = useState(false);
-  const excerptId = `blog-excerpt-${post.dateTime}`;
+  const descriptionId = `blog-description-${post.id}`;
 
   return (
     <article className="border-b border-line">
-      <h3>
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls={excerptId}
-          onClick={() => setIsOpen((open) => !open)}
-          className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto_1rem] items-center gap-x-3 gap-y-2 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary sm:grid-cols-[8rem_minmax(0,1fr)_6rem_1rem] sm:gap-x-5 sm:py-5"
+      <div className="flex items-start gap-3 py-4 sm:py-5">
+        <h3 className="min-w-0 flex-1">
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={descriptionId}
+            onClick={() => setIsOpen((open) => !open)}
+            className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)] items-start gap-y-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-x-5"
+          >
+            <time className="col-start-1 row-start-1 whitespace-nowrap text-sm text-muted">
+              {post.date}
+            </time>
+            <span className="col-start-1 row-start-2 min-w-0 text-xl leading-snug tracking-tight text-fg/85 sm:col-start-2 sm:row-start-1 sm:text-2xl">
+              {post.title}
+            </span>
+          </button>
+        </h3>
+        <Link
+          href={post.link}
+          aria-label={`Read ${post.title}`}
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <time
-            dateTime={post.dateTime}
-            className="col-start-1 row-start-1 whitespace-nowrap text-sm text-muted sm:row-start-1"
-          >
-            {post.date}
-          </time>
-          <span className="col-start-1 col-span-2 row-start-2 min-w-0 text-xl leading-snug tracking-tight text-fg/85 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:text-2xl">
-            {post.title}
-          </span>
-          <span className="col-start-2 row-start-1 whitespace-nowrap text-right text-sm text-muted sm:col-start-3 sm:row-start-1">
-            {post.category}
-          </span>
-          <span
-            aria-hidden="true"
-            className={`col-start-3 row-span-2 row-start-1 text-center text-xl leading-none text-muted transition-transform duration-300 motion-reduce:transition-none sm:col-start-4 sm:row-span-1 sm:row-start-1 ${
-              isOpen ? "rotate-45" : ""
-            }`}
-          >
-            +
-          </span>
-        </button>
-      </h3>
+          <ArrowUpRightIcon size={20} aria-hidden="true" />
+        </Link>
+      </div>
       <div
-        id={excerptId}
+        id={descriptionId}
         aria-hidden={!isOpen}
         className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="pb-5 text-sm leading-relaxed text-muted sm:ml-[calc(8rem+1.25rem)] sm:max-w-2xl sm:text-md">
-            {post.excerpt}
+          <p className="pb-5 text-sm leading-relaxed text-muted sm:ml-[calc(15rem+1.25rem)] sm:max-w-2xl sm:text-md">
+            {post.description}
           </p>
         </div>
       </div>
@@ -111,17 +68,17 @@ export default function Blogs() {
             id="blogs-heading"
             className="text-3xl leading-[1.1] tracking-tight md:text-4xl"
           >
-            From the journal
+            Ideas, insights &amp; inspiration
           </h2>
           <p className="mt-3 max-w-xl text-md leading-relaxed text-muted">
-            Notes on planning, critique and shipping from the people building
-            the product.
+            Explore stories on entrepreneurship, consumer behavior, and the
+            ideas shaping tomorrow&apos;s ventures.
           </p>
         </header>
 
         <div className="border-t border-line">
           {posts.map((post) => (
-            <BlogPost key={post.dateTime} post={post} />
+            <BlogPost key={post.id} post={post} />
           ))}
         </div>
       </div>

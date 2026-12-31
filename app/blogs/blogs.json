@@ -1,0 +1,51 @@
+[
+    {
+        "id": "7",
+        "date": "Wednesday, October 14th 2026",
+        "title": "Apes at the Gates: An Entrepreneurial and Psychological Analysis of the GameStop Short Squeeze",
+        "description": "When a rallying online crowd turns a struggling retailer into a market event, psychology and mechanics collide in a squeeze that reshapes investor fear.",
+        "link": "/blogs/apes-at-the-gates-an-entrepreneurial-and-psychological-analysis-of-the-gamestop-short-squeeze"
+    },
+    {
+        "id": "6",
+        "date": "Sunday, October 11th 2026",
+        "title": "Loss Aversion: The Tactic Businesses Use to Make You Spend",
+        "description": "Losing something hurts more than gaining the same amount feels good, which is exactly why businesses weaponise urgency, streaks, and expiring rewards.",
+        "link": "/blogs/loss-aversion-the-tactic-businesses-use-to-make-you-spend"
+    },
+    {
+        "id": "5",
+        "date": "Thursday, October 9th 2026",
+        "title": "Why Free Gifts Make You Want to Give Back",
+        "description": "A small act of generosity can trigger an instinctive urge to repay, turning free value into a powerful buying nudge.",
+        "link": "/blogs/why-free-gifts-make-you-want-to-give-back"
+    },
+    {
+        "id": "4",
+        "date": "Monday, October 5th 2026",
+        "title": "Would You Buy It If Nobody Else Did?",
+        "description": "When uncertainty hits, people look to crowds for reassurance, and social proof quietly becomes the fastest path to trust.",
+        "link": "/blogs/would-you-buy-it-if-nobody-else-did"
+    },
+    {
+        "id": "3",
+        "date": "Friday, October 2nd 2026",
+        "title": "The Decoy Effect: How a Third Option Steers Your Choice",
+        "description": "A middle option that seems useful is often not meant to sell at all; it is designed to make the expensive choice look like the smarter one.",
+        "link": "/blogs/the-decoy-effect-how-a-third-option-steers-your-choice"
+    },
+    {
+        "id": "2",
+        "date": "Tuesday, September 29th 2026",
+        "title": "The Price That Was Almost 1000",
+        "description": "Imagine walking into a store with ₹1000 in your pocket. You spot a shirt marked ₹999 and think: That is within my budget. However, if the same shirt was marked ₹1000 you might feel like it has crossed your price boundary.",
+        "link": "/blogs/the-price-that-was-almost-1000"
+    },
+    {
+        "id": "1",
+        "date": "Saturday, September 26th 2026",
+        "title": "The Jar That Was Almost Empty",
+        "description": "In 1975 psychologists placed biscuits in two jars. One was full while the other nearly empty. The biscuits were identical yet people rated the emptier jar's biscuits as far more desirable. Nothing had changed except availability.",
+        "link": "/blogs/the-jar-that-was-almost-empty"
+    }
+]
