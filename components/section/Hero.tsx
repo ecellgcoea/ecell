@@ -3,6 +3,7 @@
 import Navbar from "@/components/ui/Navbar";
 import Link from "next/link";
 import LightRays from "@/components/LightRays";
+import { useEffect, useRef, useState } from "react";
 import {
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -33,15 +34,67 @@ export function AnnouncementBadge() {
 }
 
 export function ImageCard() {
+  const [expanded, setExpanded] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const imageUrl =
+    "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/esammelan26.webp";
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (expanded && !dialog.open) {
+      dialog.showModal();
+    } else if (!expanded && dialog.open) {
+      dialog.close();
+    }
+  }, [expanded]);
+
   return (
-    <div className="overflow-hidden mt-[52px]">
-      <div className="mx-4 p-2 bg-linear-to-b from-primary to-ring rounded-2xl">
+    <div className="relative z-10 mt-[52px] overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setExpanded(true)}
+        aria-label="Expand hero photo"
+        className="mx-4 block cursor-zoom-in rounded-2xl bg-linear-to-b from-primary to-ring p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      >
         <img
-          src="https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/events/pitchers1.jpg"
+          src={imageUrl}
           alt="Entrepreneurship Cell event"
           className="rounded-xl h-full w-full object-cover sm:aspect-video"
         />
-      </div>
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setExpanded(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setExpanded(false);
+          }
+        }}
+        aria-label="Expanded hero photo"
+        className="m-auto max-h-[90vh] max-w-[90vw] overflow-visible bg-transparent p-0 text-fg backdrop:bg-black/85"
+      >
+        {expanded && (
+          <div className="relative">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setExpanded(false)}
+              aria-label="Close expanded photo"
+              className="absolute -right-3 -top-3 z-10 flex size-10 items-center justify-center rounded-full bg-bg text-2xl text-fg"
+            >
+              &times;
+            </button>
+            <img
+              src={imageUrl}
+              alt="Entrepreneurship Cell event"
+              className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
+            />
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }
@@ -49,7 +102,7 @@ export function ImageCard() {
 export default function Hero() {
   return (
     <div className="min-h-screen relative bg-bg">
-      <div className="absolute inset-0 overflow-hidden z-0">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <LightRays
           raysOrigin="top-center"
           raysColor="#60a5fa"
