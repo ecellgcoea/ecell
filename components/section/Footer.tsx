@@ -43,7 +43,7 @@ export default function Footer() {
 
         <nav
           aria-label="Footer navigation"
-          className="mt-12 border-b border-[#273b60] py-4"
+          className="mt-12  py-4"
         >
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3">
             {footerLinks.map(({ label, href }) => (
