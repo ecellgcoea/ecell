@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "@/components/ui/Navbar";
+import Link from "next/link";
 import LightRays from "@/components/LightRays";
 import {
   FacebookLogoIcon,
@@ -19,15 +20,15 @@ const FacebookLink = "https://www.facebook.com/ecellgcoea/";
 
 export function AnnouncementBadge() {
   return (
-    <a
-      href="#"
+    <Link
+      href="/#about"
       className="mt-[24px] font-display group inline-flex w-fit items-center gap-3 whitespace-nowrap rounded-full border border-blue-400/20 bg-linear-to-r from-blue-500/0 via-blue-600/10 to-blue-600/25 py-[3px] pl-1.5 pr-3 text-[14px] sm:text-[16px] font-medium text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-500/50 mb-[24px]"
     >
       <span className="rounded-full bg-blue-600 px-3 py-0.5 text-white">
         E-CELL
       </span>
       GCOEA's launchpad for student founders
-    </a>
+    </Link>
   );
 }
 
@@ -96,23 +97,26 @@ export default function Hero() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-center gap-3">
-            <button
+            <Link
+              href="/team"
               className="gap-2 py-0 px-[24px]
        rounded-[13px] bg-primary h-[40px] sm:h-[48px]
        text-[15px] font-medium tracking-[-0.01em] text-fg no-underline
        shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]
-       "
+       flex items-center"
             >
               Meet our team
-            </button>
-            <button
+            </Link>
+            <Link
+              href="/#contact"
               className="gap-2 py-0 px-[24px]
        rounded-[13px] bg-fg h-[40px] sm:h-[48px]
        text-[15px] font-medium tracking-[-0.01em] text-surface no-underline
-       shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]"
+       shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]
+       flex items-center"
             >
               Get in touch
-            </button>
+            </Link>
           </div>
         </div>
       </div>

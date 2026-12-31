@@ -52,16 +52,6 @@ export default function Navbar() {
             <Link href="/#contact" className={`hidden lg:block ${text}`}>
               Contact
             </Link>
-            <Link
-              href="/#contact"
-              onClick={close}
-              className="hidden sm:block px-[24px]
-       rounded-[13px] bg-fg py-[8px]
-       text-[15px] font-medium tracking-[-0.01em] text-surface no-underline
-       shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]"
-            >
-              Join Us
-            </Link>
             <button
               type="button"
               onClick={() => setOpen(!open)}

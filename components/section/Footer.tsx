@@ -4,13 +4,13 @@ import Link from "next/link";
 import { ArrowRightIcon, HeartIcon } from "@phosphor-icons/react";
 
 const footerLinks = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Events", href: "#events" },
-  { label: "Blogs", href: "#blogs" },
-  { label: "Team", href: "#team" },
-  { label: "Contact", href: "#contact" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/#top" },
+  { label: "About", href: "/#about" },
+  { label: "Events", href: "/#events" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Team", href: "/team" },
+  { label: "Contact", href: "/#contact" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Footer() {
@@ -48,12 +48,12 @@ export default function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3">
             {footerLinks.map(({ label, href }) => (
               <li key={href}>
-                <a
+                <Link
                   href={href}
                   className="text-sm text-[#b8c6df] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

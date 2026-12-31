@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type TeamMember = {
@@ -67,12 +68,12 @@ export default function Team() {
           <p className="mt-5 max-w-md leading-relaxed text-muted">
             The people building experiences and opportunities with E-Cell GCOEA.
           </p>
-          <button
-            type="button"
+          <Link
+            href="/team"
             className="mt-7 flex h-[40px] items-center justify-center rounded-[13px] bg-primary px-6 text-[15px] font-medium tracking-[-0.01em] text-fg shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)] sm:h-[48px]"
           >
             Meet the team
-          </button>
+          </Link>
         </header>
 
         <div className="flex flex-col border-b border-fg/20">

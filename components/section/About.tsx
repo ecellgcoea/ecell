@@ -1,15 +1,19 @@
+import Link from "next/link";
+
 const stats = [
   {
     value: "4+ Years",
     label: "Building community and connections for over 4+ years.",
     brand: "Legacy",
     bg: "bg-[#301425]",
+    href: "/team",
   },
   {
     value: "10+ events",
     label: "Hosting 10+ engaging events and counting.",
     brand: "Activities",
     bg: "bg-[#102a14]",
+    href: "/#events",
   },
 ];
 
@@ -27,15 +31,15 @@ export default function About({ photo, avatar }: AboutProps) {
           <h2 className="max-w-sm text-3xl leading-[1.1] tracking-tight md:text-4xl">
             Fueling the next wave of student founders
           </h2>
-          <a
-            href="#"
+          <Link
+            href="/team"
             className="flex justify-center items-center gap-2 py-0 px-[24px]
        rounded-[13px] bg-primary h-[40px] sm:h-[48px]
        text-[15px] font-medium tracking-[-0.01em] text-fg no-underline
        shadow-[inset_0_1px_rgba(255,255,255,0.07),inset_0_0_0_1px_rgba(255,255,255,0.04)]"
           >
             Meet our team
-          </a>
+          </Link>
         </header>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-[1.36fr_1fr_1fr] md:gap-5">
@@ -61,9 +65,9 @@ export default function About({ photo, avatar }: AboutProps) {
 
           {/* Stat cards */}
           {stats.map((s) => (
-            <a
+            <Link
               key={s.brand}
-              href="#"
+              href={s.href}
               className={`flex min-h-52 flex-col rounded-2xl p-4 sm:p-5 ${s.bg} text-[#f2f2f2]`}
             >
               <p className="text-lg leading-snug sm:text-xl">
@@ -74,7 +78,7 @@ export default function About({ photo, avatar }: AboutProps) {
                 <span className="text-lg font-bold sm:text-xl">{s.brand}</span>
                 <span aria-hidden="true">›</span>
               </div>
-            </a>
+            </Link>
           ))}
 
           {/* Long quote */}

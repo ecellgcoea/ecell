@@ -129,15 +129,14 @@ export default function TeamPage() {
                             {icon}
                           </a>
                         ) : (
-                          <button
+                          <span
                             key={label}
-                            type="button"
                             aria-label={`No ${label} link for ${name}`}
                             title={`No ${label} link provided`}
                             className={className}
                           >
                             {icon}
-                          </button>
+                          </span>
                         );
                       })}
                     </div>
