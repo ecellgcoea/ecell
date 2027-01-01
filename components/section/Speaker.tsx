@@ -69,7 +69,9 @@ export default function PortraitCarousel({
 
   return (
     <section className="bg-bg py-10 text-fg">
-      <style>{"@keyframes pc-scroll{to{transform:translateX(-50%)}}"}</style>
+      <style>
+        {`@keyframes pc-scroll{to{transform:translateX(-50%)}}.pc-scrollbar{scrollbar-width:none;-ms-overflow-style:none}.pc-scrollbar::-webkit-scrollbar{display:none}@media(min-width:768px){.pc-mask{mask-image:${fade};-webkit-mask-image:${fade}}}`}
+      </style>
 
       <div className="mx-auto max-w-259 px-3 sm:px-6">
         <Reveal>
@@ -86,8 +88,7 @@ export default function PortraitCarousel({
 
       <Reveal delay={0.12}>
         <div
-          className="w-full overflow-hidden motion-reduce:overflow-x-auto"
-          style={{ maskImage: fade, WebkitMaskImage: fade }}
+          className="pc-mask pc-scrollbar w-full overflow-x-auto overscroll-x-contain scroll-smooth md:overflow-hidden"
         >
           <div
             className="flex w-max animate-[pc-scroll_linear_infinite_reverse] motion-reduce:animate-none"
