@@ -20,7 +20,7 @@ const teamMembers: TeamMember[] = [
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/faculty/rmmetkar.webp",
-    name: "Prof. R. M. Metkar",
+    name: "Dr. R. M. Metkar",
     role: "Dean Research & Innovation, GCoE Amravati",
   },
   {

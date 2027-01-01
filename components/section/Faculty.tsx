@@ -16,7 +16,7 @@ const facultyMembers: FacultyMember[] = [
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/faculty/rmmetkar.webp",
-    label: "Prof. R. M. Metkar",
+    label: "Dr. R. M. Metkar",
     label2: "Dean Research & Innovation, GCoE Amravati",
   },
   {
