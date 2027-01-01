@@ -8,33 +8,41 @@ type Speaker = {
 
 const speakers: Speaker[] = [
   {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sameerkubde.webp",
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/gpurohit.webp",
+
+    label: "Dr. Gajendra Purohit",
+    label2: "Founder, MathsCare",
+  },
+  {
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rola.webp",
+
+    label: "Shri Rakesh Ola, IPS",
+    label2: "Commissioner Of Police, Amravati",
+  },
+  {
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sameerkubde.webp",
 
     label: "Sameer Kubde",
     label2: "Owner, Kubde Jewellers",
   },
   {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rmmetkar.webp",
-    label: "Prof. R. M. Metkar",
-    label2: "Dean Research & Innovation, GCoE Amravati",
-  },
-  {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rbsharma.webp",
-    label: "Dr. R. B. Sharma",
-    label2: "Faculty Advisor of E-Cell GCOEA",
-  },
-  {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/chandanjha.webp",
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/chandanjha.webp",
     label: "Mr. Chandan Jha",
     label2: "AVP @GeeksforGeeks",
   },
   {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sachinjadhao.webp",
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sachinjadhao.webp",
     label: "Manoj Bhende",
     label2: "Owner, Ganesha Group",
   },
   {
-    image: "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/ranjitband.webp",
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/ranjitband.webp",
     label: "Ranjit Band",
     label2: "Alumnus GCoE Amravati",
   },
@@ -107,8 +115,12 @@ export default function PortraitCarousel({
                       className="aspect-3/4 w-full rounded-lg bg-bg object-cover"
                     />
                     <div className="px-3 pt-5 pb-3">
-                      <h3 className="mb-1.5 text-xl font-bold">{person.label}</h3>
-                      <p className="leading-normal text-muted">{person.label2}</p>
+                      <h3 className="mb-1.5 text-xl font-medium">
+                        {person.label}
+                      </h3>
+                      <p className="leading-normal text-muted">
+                        {person.label2}
+                      </p>
                     </div>
                   </li>
                 ))}
