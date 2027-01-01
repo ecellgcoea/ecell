@@ -16,16 +16,16 @@ const speakers: Speaker[] = [
   },
   {
     image:
-      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/rola.webp",
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sghuge.webp",
 
-    label: "Shri Rakesh Ola, IPS",
-    label2: "Commissioner Of Police, Amravati",
+    label: "Mr. Sham Ghuge, SPS",
+    label2: "Deputy Commissioner Of Police, Amravati",
   },
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sameerkubde.webp",
 
-    label: "Sameer Kubde",
+    label: "Mr. Sameer Kubde",
     label2: "Owner, Kubde Jewellers",
   },
   {
@@ -37,13 +37,13 @@ const speakers: Speaker[] = [
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/sachinjadhao.webp",
-    label: "Manoj Bhende",
+    label: "Mr. Manoj Bhende",
     label2: "Owner, Ganesha Group",
   },
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/speakers/ranjitband.webp",
-    label: "Ranjit Band",
+    label: "Mr. Ranjit Band",
     label2: "Alumnus GCoE Amravati",
   },
 ];

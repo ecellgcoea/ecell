@@ -11,6 +11,24 @@ type TeamMember = {
 };
 
 const teamMembers: TeamMember[] = [
+    {
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/faculty/ammahalle.webp",
+    name: "Dr. A. M. Mahalle",
+    role: "Principal, GCOEA",
+  },
+  {
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/faculty/rmmetkar.webp",
+    name: "Prof. R. M. Metkar",
+    role: "Dean Research & Innovation, GCoE Amravati",
+  },
+  {
+    image:
+      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/faculty/rbsharma.webp",
+    name: "Dr. R. B. Sharma",
+    role: "Faculty Advisor of E-Cell GCOEA",
+  },
   {
     image:
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/20250323_205135%20-%20Aashutosh%20Timane.jpg",
@@ -22,25 +40,7 @@ const teamMembers: TeamMember[] = [
       "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/InShot_20260815_104138662%20-%20Riddhi%20Dongre.png",
     name: "Riddhi Dongre",
     role: "Vice President, E-Cell GCOEA",
-  },
-  {
-    image:
-      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/IMG-20251218-WA0045%20-%20Saee%20Adulkar.jpg",
-    name: "Saee Adulkar",
-    role: "Coordinator, E-Sammelan",
-  },
-  {
-    image:
-      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/IMG_20251219_105319%20-%20Rohan%20Kute.jpg",
-    name: "Rohan Kute",
-    role: "Coordinator, E-Sammelan",
-  },
-  {
-    image:
-      "https://ik.imagekit.io/ecellgcoea/ecell-website/ecellgcoea/Team/IMG_8624%20-%20Akshaywardhan%20Wankhade.jpeg",
-    name: "Akshaywardhan Wankhade",
-    role: "NEC Lead",
-  },
+  }
 ];
 
 export default function Team() {
