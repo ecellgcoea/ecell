@@ -5,7 +5,6 @@ import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/ui/Navbar";
 
-
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const satoshi = localFont({
@@ -36,11 +35,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(inter.variable, satoshi.variable)}> 
+    <html lang="en" className={cn(inter.variable, satoshi.variable)}>
       <body suppressHydrationWarning>
         {/* <Navbar/>  */}
         {children}
-        </body>
+        {
+          <script
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id="3d5d854c-190c-4459-951b-7de747017b54"
+            strategy="afterInteractive"
+          ></script>
+        }
+      </body>
     </html>
   );
 }
